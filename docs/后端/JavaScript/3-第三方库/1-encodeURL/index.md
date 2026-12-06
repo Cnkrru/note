@@ -2,7 +2,7 @@
 > GITHUB仓库地址:[https://github.com/pillarjs/encodeurl](https://github.com/pillarjs/encodeurl)
 encodeURL是pillarjs团队成员写的一个编码URL的库
 这个库主要用于处理encodeURI函数编码URI的边界问题(%xx二次编译,没组成%xx的%符号,utf-16的非法数据)
-- 关于URL为什么要编码，详见于[../../../C](../../../../Computer/computer-4-URL.md)
+- 关于URL为什么要编码，详见于[../../../C](/post/计算机/computer-4-URL.html)
 ## 详细
 ### 1. 常量
 - ENCODE_CHARS_REGEXP

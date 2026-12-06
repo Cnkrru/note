@@ -1,4 +1,0 @@
-* text=auto eol=lf
-
-*.md linguist-documentation=false
-*.md linguist-detectable=true
