@@ -8,6 +8,6 @@
     "preview": "hp preview"
   },
   "devDependencies": {
-    "@nkrru/hpress": "^0.1.0"
+    "@nkrru/hpress": "^0.1.1"
   }
 }
