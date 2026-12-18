@@ -1,7 +1,7 @@
 # Notes
 
 个人技术笔记站点。内容全在 [docs/](docs/)，站点配置在
-[.hp/hp.config.ts](.hp/hp.config.ts)，由 [Hpress](https://github.com/Cnkrru/hpress) 负责构建。
+[docs/.vitepress/config.mts](docs/.vitepress/config.mts)，由 [VitePress](https://vitepress.dev/) 负责构建。
 
 ```sh
 npm install

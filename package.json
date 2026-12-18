@@ -3,11 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "hp dev",
-    "build": "hp build",
-    "preview": "hp preview"
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
   },
   "devDependencies": {
-    "@nkrru/hpress": "^0.1.1"
+    "@mdit/plugin-katex": "^1.1.5",
+    "katex": "^0.19.1",
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17",
+    "vitepress-sidebar": "^1.41.0"
   }
 }

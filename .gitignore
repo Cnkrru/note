@@ -3,7 +3,12 @@ node_modules/
 
 # 构建产物
 dist/
+.vitepress/dist/
 *.tsbuildinfo
+
+# 构建缓存
+.vitepress/cache/
+docs/.vitepress/cache/
 
 # 临时目录
 temp/

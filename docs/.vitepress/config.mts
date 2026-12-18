@@ -47,7 +47,8 @@ export default withMermaid(
         siteTitle,
         nav: [
           { text: '首页', link: '/' },
-          { text: '文档', link: '/Backend/cpp/cpp-1-基础' },
+          { text: '文档', link: '/后端/JavaScript/index' },
+          { text: '课表', link: '/课表' },
         ],
         outline: { level: [2, 3], label: '本页目录' },
         search: {
