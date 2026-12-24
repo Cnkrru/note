@@ -3,7 +3,7 @@ import { withSidebar } from 'vitepress-sidebar'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { katex } from '@mdit/plugin-katex'
 
-const siteTitle = 'KruDoc'
+const siteTitle = 'docs'
 const siteDescription =
   '个人技术笔记知识库，记录编程学习与工程实践，涵盖后端、前端、框架、硬件、计算机原理与操作系统等方向。'
 const siteUrl = 'https://blog.cnkrru.top'
