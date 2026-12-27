@@ -1,0 +1,23 @@
+/* 首页：与文档正文同一套排版，单列铺开，宽屏不再缩成窄条 */
+.home {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.home-title {
+    margin: 0 0 1.5rem;
+    font-size: 1.75rem;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+/* 标题下的第一段收紧，避免内容区和标题之间空太多 */
+.home-title + .content > :first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 640px) {
+    .home-title {
+        font-size: 1.45rem;
+    }
+}

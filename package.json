@@ -1,21 +1,18 @@
 {
   "name": "note",
+  "version": "1.0.0",
   "private": true,
+  "description": "个人技术笔记文档站",
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "dev": "node src/cli/dev.js",
+    "build": "node src/cli/build.js"
   },
-  "engines": {
-    "node": "^22.18.0 || >=24.12.0"
-  },
-  "devDependencies": {
-    "@mdit/plugin-katex": "^1.1.5",
-    "katex": "^0.19.1",
-    "mermaid": "^11.17.2",
-    "vitepress": "^1.6.4",
-    "vitepress-plugin-mermaid": "^2.0.17",
-    "vitepress-sidebar": "^1.41.0"
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.1.1",
+    "markdown-it-anchor": "^10.1.1",
+    "minisearch": "^7.3.0",
+    "shiki": "^4.6.1"
   }
 }

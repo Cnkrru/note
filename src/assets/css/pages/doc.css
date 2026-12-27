@@ -1,0 +1,534 @@
+/* 文档页：左侧文档树 + 中间正文 + 右侧本页目录，整宽铺开，两侧只留基础内边距 */
+.doc-layout {
+    max-width: none;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.doc-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+    max-width: 1560px;
+    margin: 0 auto;
+}
+
+/* 文档树的汉堡按钮只在窄屏出现 */
+.doc-menu-btn {
+    display: none;
+}
+
+/* 按钮里的叉号默认不显示，展开时才顶掉汉堡图标 */
+.doc-menu-close {
+    display: none;
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* -------------------- 左：文档树 -------------------- */
+
+.doc-side {
+    position: sticky;
+    top: 78px;
+    flex: 0 0 252px;
+    max-height: calc(100vh - 100px);
+    padding: 0 0 2rem;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.doc-side:hover {
+    scrollbar-color: var(--border) transparent;
+}
+
+.doc-side-nav {
+    padding-right: 1rem;
+}
+
+/* 浮层顶部的站内导航，只在窄屏顶栏放不下导航时出现 */
+.doc-side-topnav {
+    display: none;
+}
+
+.doc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 层级缩进：每级只缩进一小段，和 vitepress 的观感一致 */
+.doc-list .doc-list {
+    padding-left: 0.7rem;
+}
+
+/* 分组：可折起的层级标题，右侧小箭头指示展开状态 */
+.doc-group-drawer {
+    display: block;
+}
+
+.doc-group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.5rem 0.3rem;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    list-style: none;
+    cursor: pointer;
+}
+
+.doc-group-title::-webkit-details-marker {
+    display: none;
+}
+
+.doc-group-title::after {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: 2px;
+    border-right: 1.5px solid var(--text-soft);
+    border-bottom: 1.5px solid var(--text-soft);
+    transform: rotate(-45deg);
+    transition: transform 0.18s ease;
+}
+
+.doc-group-drawer[open] > .doc-group-title::after {
+    transform: rotate(45deg);
+}
+
+.doc-group-title:hover {
+    color: var(--accent);
+}
+
+.doc-item {
+    display: block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    color: var(--text-soft);
+    font-size: 13.5px;
+    line-height: 1.45;
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.doc-item:hover {
+    background: var(--tag-bg);
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* 当前页：只染色不铺底，和 vitepress 的选中态一致 */
+.doc-item.is-active {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* 键盘聚焦时给一圈主题色描边 */
+.doc-group-title:focus-visible,
+.doc-item:focus-visible,
+.doc-outline-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* -------------------- 中：正文 -------------------- */
+
+.doc {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 面包屑：灰色小字，交代这篇文档在文档树里的位置 */
+.doc-crumb {
+    margin-bottom: 0.45rem;
+    color: var(--text-soft);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+}
+
+.doc-title {
+    margin: 0 0 1.6rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+/* 标题下的第一段收紧一点，避免和标题之间空太多 */
+.doc-title + .content > :first-child {
+    margin-top: 0;
+}
+
+/* -------------------- 右：本页目录 -------------------- */
+
+.doc-aside {
+    position: sticky;
+    top: 78px;
+    flex: 0 0 200px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.doc-aside:hover {
+    scrollbar-color: var(--border) transparent;
+}
+
+/* 右侧目录的小标题 */
+.doc-outline-bar {
+    padding: 0 0 0.55rem 1rem;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.doc-outline-nav {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border);
+}
+
+.doc-outline-item {
+    margin-left: -1px;
+    padding: 0.28rem 0 0.28rem 1rem;
+    border-left: 2px solid transparent;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.45;
+    transition: color 0.15s ease;
+}
+
+.doc-outline-item-l3 {
+    padding-left: 1.75rem;
+    font-size: 12.5px;
+}
+
+.doc-outline-item:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* 当前阅读位置：左侧色条跟着走 */
+.doc-outline-item.is-active {
+    border-left-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* -------------------- 窄屏目录：悬浮按钮 + 弹层 -------------------- */
+
+/* 桌面上按钮不出场，右侧栏已经常驻 */
+.doc-toc-btn {
+    display: none;
+}
+
+.doc-toc-dialog {
+    width: min(480px, calc(100vw - 2rem));
+    max-height: min(70vh, 560px);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-soft);
+    color: var(--text);
+    box-shadow: var(--shadow-dialog);
+}
+
+/* 只有展开时才改成纵向布局，否则会盖掉浏览器默认的关闭态 */
+.doc-toc-dialog.is-open {
+    display: flex;
+    flex-direction: column;
+}
+
+.doc-toc-dialog::backdrop {
+    background: var(--overlay);
+    backdrop-filter: blur(2px);
+}
+
+.doc-toc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.doc-toc-title {
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.doc-toc-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.doc-toc-close:hover {
+    background: var(--tag-bg);
+    color: var(--text);
+}
+
+.doc-toc-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+}
+
+/* 弹层里的条目换成卡片式，没有左侧那条轨道线 */
+.doc-toc-list .doc-outline-item {
+    margin-left: 0;
+    padding: 0.35rem 0.6rem;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.5;
+    transition:
+        color 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.doc-toc-list .doc-outline-item:hover {
+    background: var(--tag-bg);
+    color: var(--text);
+}
+
+.doc-toc-list .doc-outline-item.is-active {
+    background: var(--tag-bg);
+    color: var(--accent);
+}
+
+/* -------------------- 滚动条：细条、悬停才明显 -------------------- */
+
+.doc-side::-webkit-scrollbar,
+.doc-aside::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.doc-side::-webkit-scrollbar-track,
+.doc-aside::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.doc-side::-webkit-scrollbar-thumb,
+.doc-aside::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: transparent;
+}
+
+.doc-side:hover::-webkit-scrollbar-thumb,
+.doc-aside:hover::-webkit-scrollbar-thumb {
+    background: var(--border);
+}
+
+.doc-side::-webkit-scrollbar-thumb:hover,
+.doc-aside::-webkit-scrollbar-thumb:hover {
+    background: var(--text-soft);
+}
+
+/* -------------------- 窄屏：文档树走左侧抽屉，本页目录收成正文上方的折叠块 -------------------- */
+
+/* 抽屉拉开时锁住页面滚动 */
+body.is-lock {
+    overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .doc-layout {
+        padding: 0.9rem 0.85rem 2rem;
+    }
+
+    .doc-main {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* header 里的汉堡按钮：只在小屏出现，展开后图标换成叉号 */
+    .doc-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: var(--bg-soft);
+        color: var(--text-soft);
+        cursor: pointer;
+        transition:
+            color 0.2s ease,
+            border-color 0.2s ease,
+            background-color 0.2s ease;
+    }
+
+    .doc-menu-btn:hover,
+    .doc-menu-btn.is-open {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .doc-menu-btn.is-open {
+        background: color-mix(in srgb, var(--accent) 12%, var(--bg-soft));
+    }
+
+    .doc-menu-btn.is-open .doc-menu-open {
+        display: none;
+    }
+
+    .doc-menu-btn.is-open .doc-menu-close {
+        display: block;
+    }
+
+    /* 文档树：整屏浮层，从顶栏下方铺到屏幕底部，顶栏始终露在上面 */
+    .doc-side {
+        position: fixed;
+        top: 60px;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 9;
+        width: auto;
+        max-height: none;
+        padding: 0.4rem 0.9rem 3rem;
+        overflow-y: auto;
+        border: none;
+        background: var(--bg);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition:
+            opacity 0.18s ease,
+            transform 0.18s ease,
+            visibility 0.18s ease;
+    }
+
+    .doc-side.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    /* 浮层里的条目放大一档，手指好点 */
+    .doc-side-nav {
+        padding: 0;
+    }
+
+    .doc-group-title {
+        padding: 0.85rem 0.25rem 0.4rem;
+        font-size: 13.5px;
+    }
+
+    .doc-item {
+        padding: 0.5rem 0.6rem;
+        font-size: 14px;
+    }
+
+    .doc-list .doc-list {
+        padding-left: 0.85rem;
+    }
+
+    /* 右侧目录在窄屏整体让位给悬浮按钮 + 弹层 */
+    .doc-aside {
+        display: none;
+    }
+
+    /* 目录按钮：固定在右下，压在回到顶部按钮上方 */
+    .doc-toc-btn {
+        display: inline-flex;
+        position: fixed;
+        right: 1.5rem;
+        bottom: 4.25rem;
+        z-index: 20;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: var(--bg-soft);
+        color: var(--text-soft);
+        box-shadow: var(--shadow-float);
+        cursor: pointer;
+        transition:
+            color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .doc-toc-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .doc-toc-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* 文档树浮层打开时收起目录按钮，别叠在浮层上 */
+    .is-lock .doc-toc-btn {
+        display: none;
+    }
+
+    .doc-title {
+        font-size: 1.45rem;
+    }
+}
+
+/* 更窄的屏幕顶栏矮一档，浮层跟着上移；站点导航的汉堡让位给文档树按钮，
+   站内导航链接改放到浮层顶部 */
+@media (max-width: 640px) {
+    .doc-body .nav-menu {
+        display: none;
+    }
+
+    .doc-side {
+        top: 54px;
+    }
+
+    .doc-side-topnav {
+        display: flex;
+        flex-direction: column;
+        padding: 0.3rem 0 0.5rem;
+        margin-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .doc-side-topnav .nav-item {
+        padding: 0.6rem 0.25rem;
+        font-size: 14px;
+    }
+
+    .doc-toc-btn {
+        right: 1rem;
+        bottom: 3.5rem;
+        width: 36px;
+        height: 36px;
+    }
+}
