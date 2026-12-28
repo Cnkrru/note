@@ -25,7 +25,7 @@ function navTem(prefix, docEntry) {
  * fn:公共头部
  * des:左侧站点标识与导航，右侧搜索、亮暗切换与窄屏菜单按钮；搜索按钮用 data-prefix 记住相对前缀，
  *      前端拼结果链接时要用；窄屏导航收进 details 展开的竖排面板；
- *      docMenu 为真时在 logo 前放一个只在小屏出现的汉堡按钮，用来拉出文档树抽屉
+ *      docMenu 为真时在右侧多一个只在小屏出现的菜单按钮，用来拉出合并了站内导航的文档树抽屉
  * type:public
  * param:prefix 相对前缀，根目录页面为空串，docs 下的文档页按层级补 ../
  * param:docEntry 文档入口地址，站内还没有文档时回落到首页
@@ -44,7 +44,7 @@ export function header(prefix = '', docEntry = 'index.html', docMenu = false) {
 
     return `
     <header class="header">
-        <div class="header-inner">${menu}
+        <div class="header-inner">
             <a class="logo" href="${prefix}index.html">${logo}</a>
             <nav class="nav">${nav}</nav>
             <div class="header-actions">
@@ -57,7 +57,7 @@ export function header(prefix = '', docEntry = 'index.html', docMenu = false) {
                     data-prefix="${prefix}"
                 >
                     ${IconSearch}<span class="search-btn-text">搜索</span>
-                </button>
+                </button>${menu}
                 <details class="nav-menu">
                     <summary class="nav-menu-btn">${IconMenu}</summary>
                     <nav class="nav-menu-list">${nav}</nav>

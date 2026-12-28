@@ -51,6 +51,11 @@
     display: none;
 }
 
+/* 抽屉遮罩，只有窄屏抽屉拉开时才出现 */
+.doc-mask {
+    display: none;
+}
+
 .doc-list {
     margin: 0;
     padding: 0;
@@ -405,33 +410,53 @@ body.is-lock {
         display: block;
     }
 
-    /* 文档树：整屏浮层，从顶栏下方铺到屏幕底部，顶栏始终露在上面 */
+    /* 文档树：左侧抽屉，85% 宽，右边留一条遮罩，顶栏始终露在上面 */
     .doc-side {
+        position: fixed;
+        top: 60px;
+        bottom: 0;
+        left: 0;
+        z-index: 14;
+        width: min(85vw, 320px);
+        max-height: none;
+        padding: 0.4rem 0.9rem 3rem;
+        overflow-y: auto;
+        border: none;
+        border-right: 1px solid var(--border);
+        background: var(--bg);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition:
+            transform 0.22s ease,
+            visibility 0.22s ease;
+    }
+
+    .doc-side.is-open {
+        visibility: visible;
+        transform: none;
+    }
+
+    /* 抽屉后面的遮罩，点一下收起 */
+    .doc-mask {
+        display: block;
         position: fixed;
         top: 60px;
         right: 0;
         bottom: 0;
         left: 0;
-        z-index: 9;
-        width: auto;
-        max-height: none;
-        padding: 0.4rem 0.9rem 3rem;
-        overflow-y: auto;
-        border: none;
-        background: var(--bg);
+        z-index: 12;
+        background: var(--overlay);
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-8px);
         transition:
-            opacity 0.18s ease,
-            transform 0.18s ease,
-            visibility 0.18s ease;
+            opacity 0.22s ease,
+            visibility 0.22s ease;
     }
 
-    .doc-side.is-open {
+    .doc-mask.is-open {
         opacity: 1;
         visibility: visible;
-        transform: none;
     }
 
     /* 浮层里的条目放大一档，手指好点 */
@@ -508,7 +533,8 @@ body.is-lock {
         display: none;
     }
 
-    .doc-side {
+    .doc-side,
+    .doc-mask {
         top: 54px;
     }
 

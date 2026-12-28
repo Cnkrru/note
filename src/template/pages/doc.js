@@ -182,6 +182,7 @@ ${header(prefix, docEntry, true)}
             </article>${docOutline(doc.headings)}
         </div>
     </main>${docTocArea(doc.headings)}
+    <div class="doc-mask"></div>
 ${footer()}
 ${backToTop()}
     <script type="module" src="${prefix}js/theme.js?v=${assetTag}"></script>

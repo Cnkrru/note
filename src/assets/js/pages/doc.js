@@ -140,10 +140,11 @@ let docSide = document.querySelector('.doc-side')
 let docMenuBtn = document.querySelector('.doc-menu-btn')
 let docTocBtn = document.querySelector('.doc-toc-btn')
 let docTocDialog = document.querySelector('.doc-toc-dialog')
+let docMask = document.querySelector('.doc-mask')
 
 /*
- * fn:浮层开合
- * des:窄屏下文档树整屏铺开，汉堡按钮切换成叉号，同时锁住页面滚动
+ * fn:抽屉开合
+ * des:窄屏下文档树从左侧滑出，汉堡按钮切换成叉号，遮罩跟着淡入，同时锁住页面滚动
  * type:private
  * param:open 是否打开
  * return：无
@@ -151,12 +152,15 @@ let docTocDialog = document.querySelector('.doc-toc-dialog')
 function drawerToggle(open) {
     docSide.classList.toggle('is-open', open)
     docMenuBtn.classList.toggle('is-open', open)
+    if (docMask) {
+        docMask.classList.toggle('is-open', open)
+    }
     document.body.classList.toggle('is-lock', open)
 }
 
 /*
- * fn:浮层事件
- * des:点汉堡拉开或收起，Esc 也能收起
+ * fn:抽屉事件
+ * des:点汉堡开合；点遮罩、按 Esc、点文档树里任意链接都收起
  * type:private
  * return：无
  */
@@ -168,6 +172,17 @@ function drawerInit() {
     docMenuBtn.addEventListener('click', () => {
         drawerToggle(!docSide.classList.contains('is-open'))
     })
+
+    if (docMask) {
+        docMask.addEventListener('click', () => drawerToggle(false))
+    }
+
+    docSide.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+            drawerToggle(false)
+        }
+    })
+
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             drawerToggle(false)
